@@ -21,7 +21,13 @@ Issue: Seems there is no API to get the original chat from the forwarded message
 
   - The `topicTitle` to create (can be AI-generated).
 
-3. In the `targetChat` bot creates a new message with the `topicTitle`
+3. In the `targetChat` bot creates a new message with the `topicTitle` using a template like:
+
+> Topic: **{{topicTitle}}**
+>
+> *This is a thread with forwarded conversation from {{initialMessageUrl}}*
+> 
+> Please use [a]this link[/a] to respond to this thread.
 
 4. Bot generates a link to that message as a Thread `targetThreadUrl`:
 Example: https://t.me/lolsSupport/100158?thread=100158
