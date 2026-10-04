@@ -19,12 +19,15 @@ Issue: Seems there is no API to get the original chat from the forwarded message
 
 3. In the `targetChat` bot creates a new message with the `topicTitle`
 
-4. Bot create a thread from this message and forwards to it all messages from the "Forwarded messages bundle"
+4. Bot generates a link to that message as a Thread:
+Example: https://t.me/lolsSupport/100158?thread=100158
 
-5. Bot deletes from the `sourceChat` all messages except the first one.
+5. Bot create a thread from this message and forwards to it all messages from the "Forwarded messages bundle"
 
-6. Bot posts to the `sourceChat` a message with a template (configurable by user):
+6. Bot deletes from the `sourceChat` all messages except the first one.
 
-> This message is converted to a thread with topic [a]{{topicTitle}[/a] - please click on this link and continue conversation there.
+7. Bot posts to the `sourceChat` a message with a template (configurable by user):
 
-7. Bot tracks responses to the `initalMessage` in the chat, and auto-forwards replies to the thread and deletes it. Also, writes a warning to stop flooding.
+> This message is converted to a thread with topic [a]{{topicTitle}}[/a] - please click on this link and continue conversation there.
+
+8. Bot tracks responses to the `initalMessage` in the chat, and auto-forwards replies to the thread and deletes it. Also, writes a warning to stop flooding.
