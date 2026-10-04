@@ -10,19 +10,19 @@ We need a bot that automates this routine.
 
 2. Bots clarify these things:
 
-2.1. The "Source chat" from which messages were forwarded
+  - The `sourceChat` from which messages were forwarded
 Issue: Seems there is no API to get the original chat from the forwarded messages 
 
-2.2. The "Target chat" to which forward these messages.
+  - The `targetChat` to which forward these messages.
 
-2.3. The "Topic title" to create (can be AI-generated).
+  - The `topicTitle` to create (can be AI-generated).
 
-3. In the "Target chat" bot creates a new message with the "Topic title"
+3. In the `targetChat` bot creates a new message with the `topicTitle`
 
 4. Bot create a thread from this message and forwards to it all messages from the "Forwarded messages bundle"
 
-5. Bot deletes from the "Source chat" all messages except the first one.
+5. Bot deletes from the `sourceChat` all messages except the first one.
 
-5. Bot posts to the "Source chat" a message with a template (configurable by user):
+5. Bot posts to the `sourceChat` a message with a template (configurable by user):
 
 > This message is converted to a thread with topic [a]{{topicTitle}[/a] - please click on this link and continue conversation there.
