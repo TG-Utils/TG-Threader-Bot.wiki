@@ -21,7 +21,7 @@ Issue: Seems there is no API to get the original chat from the forwarded message
 
 3. In the `targetChat` bot creates a new message with the `topicTitle`
 
-4. Bot generates a link to that message as a Thread:
+4. Bot generates a link to that message as a Thread `targetThreadUrl`:
 Example: https://t.me/lolsSupport/100158?thread=100158
 
 5. Bot create a thread from this message and forwards to it all messages from the "Forwarded messages bundle"
@@ -32,4 +32,4 @@ Example: https://t.me/lolsSupport/100158?thread=100158
 
 > This message is converted to a thread with topic [a]{{topicTitle}}[/a] - please click on this link and continue conversation there.
 
-8. Bot tracks responses to the `initalMessage` in the chat, and auto-forwards replies to the thread and deletes it. Also, writes a warning to stop flooding.
+8. Bot tracks responses to the `initalMessage` in the chat, auto-forwards replies to the thread, and deletes them from the main chat. Also, optionally, writes a warning to stop flooding in the `sourceChat`.
