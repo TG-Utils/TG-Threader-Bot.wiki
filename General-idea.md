@@ -41,3 +41,7 @@ Example: https://t.me/lolsSupport/100158?thread=100158
 > This message is converted to a thread with topic [a]{{topicTitle}}[/a] - please click on this link and continue conversation there.
 
 8. Bot tracks responses to the `initalMessage` in the chat, auto-forwards replies to the thread, and deletes them from the main chat. Also, optionally, writes a warning to stop flooding in the `sourceChat`.
+
+9. Bot tracks the `targetChat` and delete all messages, that created out of threads.
+
+10. Bot provides the ability to create new threads in the `targetChat` by a command `/thread <topicTitle>`
