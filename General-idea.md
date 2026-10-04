@@ -1,6 +1,8 @@
 # Issue to solve:
 
-Moderators of public chats pretty often need to forward a bundle of multiple messages from one chat to another, to decrease flood in the main chat.
+Moderators of public chats pretty often need to forward a bundle of multiple messages from one chat to another, to decrease flood in the main chat, and redirect participants of this conversation to another place.
+
+Usually, the flood starts in the main chat, and there is a sub-chat with threads, which is intended to handle such conversations.
 
 We need a bot that automates this routine.
 
