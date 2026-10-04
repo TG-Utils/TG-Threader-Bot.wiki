@@ -10,13 +10,15 @@ We need a bot that automates this routine.
 
 - TG UI does not provide a way to choose multiple messages and send them to the bot.
 
-- We can forward such messages to a direct chat of the bot, the original chat id got lost.
+- We can forward multiple messages to a direct chat of the bot, the original chat id got lost.
 
 # Implementation idea
 
 1. User select multiple messages from a chat, and forwards them to the bot in the private chat, let's name it "Forwarded messages bundle".
 
 AI addon: user forwards only the initial message, and AI analyzes the chat and automatically builds a list of messages, related to this initial message.
+
+  - Bot should ensure that all that messages are from the single chat, not from different chats. We suppose that the bot is added to the `sourceChat` to check this.
 
 2. Bots clarify these things:
 
