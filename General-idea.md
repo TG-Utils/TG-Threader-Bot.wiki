@@ -44,4 +44,7 @@ Example: https://t.me/lolsSupport/100158?thread=100158
 
 9. Bot tracks the `targetChat` and delete all messages, that created out of threads.
 
-10. Bot provides the ability to create new threads in the `targetChat` by a command `/thread <topicTitle>`
+## Bot commands:
+- `/thread <topicTitle>` - creates a new topic to discuss. Available in the  `sourceChat` and `targetChat`. For `sourceChat`, it creates a topic in the `targetChat`, and posts a notification message in the `sourceChat` with a link to the thread.
+
+If the command is a reply to a message, it forwards this message to the target chat. If no `topicTitle` specified, it generates the title by AI.
