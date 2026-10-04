@@ -10,6 +10,8 @@ We need a bot that automates this routine.
 
 1. User select multiple messages from a chat, and forwards them to the bot in the private chat, let's name it "Forwarded messages bundle".
 
+AI addon: user forwards only the initial message, and AI analyzes the chat and automatically builds a list of messages, related to this initial message.
+
 2. Bots clarify these things:
 
   - The `sourceChat` from which messages were forwarded
