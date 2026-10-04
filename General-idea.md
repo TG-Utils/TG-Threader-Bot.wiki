@@ -14,22 +14,15 @@ We need a bot that automates this routine.
 
 # Implementation idea
 
-1. User select multiple messages from a chat, and forwards them to the bot in the private chat, let's name it "Forwarded messages bundle".
+1. User select multiple messages from a chat `sourceChat`, and forwards them to the bot `targetChat`, let's name it "Forwarded messages bundle".
 
-Probably this can be implemented directly in the `sourceChat`, or in the `targetChat`.
-
-AI addon: user forwards only the initial message, and AI analyzes the chat and automatically builds a list of messages, related to this initial message.
+AI addon: user forwards only the initial message, and AI analyzes the chat and automatically builds a list of messages, related to this initial message, and confirms the selection with user.
 
   - Bot should ensure that all that messages are from the single chat, not from different chats. We suppose that the bot is added to the `sourceChat` to check this.
 
-2. Bots clarify these things:
+2. Bot asks from the user to set the the `topicTitle` to create. 
 
-  - The `sourceChat` from which messages were forwarded
-Issue: Seems there is no API to get the original chat from the forwarded messages 
-
-  - The `targetChat` to which forward these messages.
-
-  - The `topicTitle` to create (can be AI-generated).
+AI can generate a suggestion for the title. User confirms it or sets a custom title.
 
 3. In the `targetChat` bot creates a new message with the `topicTitle` using a template like:
 
@@ -42,9 +35,10 @@ Issue: Seems there is no API to get the original chat from the forwarded message
 4. Bot generates a link to that message as a Thread `targetThreadUrl`:
 Example: https://t.me/lolsSupport/100158?thread=100158
 
-5. Bot create a thread from this message and forwards to it all messages from the "Forwarded messages bundle"
+5. Bot create a thread from this message and forwards to it all messages from the "Forwarded messages bundle".
 
 6. Bot deletes from the `sourceChat` all messages except the first one.
+Also, deletes forwarded messsages in the `targetChat`.
 
 7. Bot posts to the `sourceChat` a message with a template (configurable by user):
 
