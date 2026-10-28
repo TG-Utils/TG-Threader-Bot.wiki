@@ -97,10 +97,11 @@ To make the bot workflow testable and extendable, the most preferred test approa
 
 The bot should provide a Telegram app to simplify configuring the links of the `sourceChat` and the `targetChat` by the user.
 
+Also, we need try to reuse already existing opensource libraries as much as possible insead of reinventing the wheels, to minimize the amount of the custom code to maange and support.
+
 ### Preferred technical stack
 
 - Single app for the backend and the Telegram mini-app.
 - Program Language: TypeScript.
 - Telegram Library: GrammY.
 - I18n library: Lingui
-- 
